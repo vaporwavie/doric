@@ -1,0 +1,47 @@
+{
+  "name": "doric",
+  "version": "0.0.0",
+  "description": "Procedural surfaces → tileable 1-bit dithered SVG.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Luiz Nickel",
+  "keywords": [
+    "dither",
+    "bayer",
+    "1-bit",
+    "svg",
+    "procedural",
+    "tileable"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "default": "./dist/core.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.6"
+  },
+  "packageManager": "pnpm@10.31.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.ts",
+    "example:column": "node examples/column/index.ts",
+    "prepublishOnly": "pnpm build"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "typescript": "^6.0.3"
+  }
+}
